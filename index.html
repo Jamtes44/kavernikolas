@@ -1,583 +1,397 @@
-<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAVERNIKOLAS — Maestros del fuego</title>
-  <meta name="description" content="Kavernikolas, maestros del fuego. Comidas rápidas, platos a la carta y domicilios en Calle 31B Sur # 26D-28, Bogotá. Pide al 322 379 0982.">
-  <link rel="icon" href="images/logo.jpg">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#FD5A05',
-        'on-primary': '#161311',
-        'primary-container': '#812900',
-        'on-primary-container': '#FFDBCF',
-        'secondary': '#FFB59B',
-        'on-secondary': '#380D00',
-        'secondary-container': '#33302D',
-        'on-secondary-container': '#F5EFE6',
-        'background': '#161311',
-        'on-background': '#F5EFE6',
-        'surface': '#161311',
-        'surface-container-lowest': '#100E0C',
-        'surface-container-low': '#1E1B19',
-        'surface-container': '#24201E',
-        'surface-container-high': '#2E2926',
-        'surface-container-highest': '#3A3430',
-        'on-surface': '#F5EFE6',
-        'on-surface-variant': '#CCC5C1',
-        'outline': '#968F8C',
-        'outline-variant': '#4A4643',
-        'error': '#FF897D',
-        'on-error': '#410002',
-        'fire-orange': '#FD5A05',
-        'bone-cream': '#F5EFE6',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Ultra"', 'sans-serif'],
-        'headline': ['"Ultra"', 'sans-serif'],
-        'title': ['"Overpass"', 'sans-serif'],
-        'body': ['"Overpass"', 'sans-serif'],
-        'label': ['"Overpass"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '800' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '800' }],
-        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'card-hover': '200ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'card-hover': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;family=Source+Code+Pro:wght@600&amp;family=Ultra&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    /* Sutil textura mineral de cueva en carbón */
-    .cave-stone-bg {
-      background-color: #161311;
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(253, 90, 5, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 84% 48%, rgba(253, 90, 5, 0.05) 0%, transparent 38%),
-        repeating-linear-gradient(135deg, rgba(245, 239, 230, 0.015) 0px, rgba(245, 239, 230, 0.015) 2px, transparent 2px, transparent 10px);
-    }
-    /* Borde de greca tribal geométrica */
-    .greca-divider {
-      height: 8px;
-      background-image: repeating-linear-gradient(
-        90deg,
-        #FD5A05 0px,
-        #FD5A05 16px,
-        transparent 16px,
-        transparent 22px,
-        #4A4643 22px,
-        #4A4643 30px,
-        transparent 30px,
-        transparent 36px
-      );
-    }
-  </style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavernikolas | Maestros del fuego | Comidas rápidas en Bogotá</title>
+<meta name="description" content="Hamburguesas, perros, salchipapas, mazorcadas y platos a la carta en la Cl. 31B Sur #26D-28, Bogotá. Domicilios al 322 379 0982.">
+<meta property="og:title" content="Kavernikolas, maestros del fuego">
+<meta property="og:description" content="Comidas rápidas, platos a la carta y domicilios en el sur de Bogotá.">
+<meta property="og:image" content="img/burger.jpg">
+<link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Grenze Gotisch";src:url(fonts/grenze-gotisch.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --fuego:#ff8400;
+  --hueso:#efe0c8;
+  --carbon:#191715;
+  --carbon-2:#252321;
+  --estudio:#2a1d16;
+  --chocolate:#3d2f26;
+  --gotica:"Grenze Gotisch",serif;
+  --texto:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carbon);color:var(--hueso);font-family:var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 22px;
+  background:rgba(25,23,21,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(239,224,200,.14);border-radius:14px}
+.nav__logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav__logo svg{height:26px;width:auto}
+.nav__links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:600}
+.nav__links a{text-decoration:none;opacity:.8}
+.nav__links a:hover{opacity:1;color:var(--fuego)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--texto);font-weight:800;font-size:15px;
+  text-decoration:none;border-radius:10px;padding:15px 26px;transition:transform .15s,background .15s,color .15s;white-space:nowrap}
+.btn--fuego{background:var(--fuego);color:var(--carbon)}
+.btn--fuego:hover{background:#ffa13d;transform:translateY(-2px)}
+.btn--linea{border:1.5px solid rgba(239,224,200,.5);color:var(--hueso)}
+.btn--linea:hover{border-color:var(--hueso);transform:translateY(-2px)}
+.nav .btn{padding:11px 18px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100svh,980px);overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(60% 34% at 50% 92%,rgba(255,132,0,.22),transparent 70%),
+    linear-gradient(180deg,#141210 0%,#1f1a16 62%,#2a1d16 100%)}
+.hero__piso{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.35));z-index:0}
+.hero__caverna{position:absolute;z-index:1;height:min(96vh,940px);width:auto;right:-9vw;bottom:max(-16vh,-160px);pointer-events:none}
+.hero__marca{position:absolute;z-index:2;left:2vw;right:2vw;top:min(23vh,225px)}
+.hero__marca svg{width:100%;height:auto;display:block}
+.hero__centro{position:relative;z-index:3;min-height:min(100svh,980px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:120px 20px min(7vh,64px)}
+.marco{position:relative;width:clamp(250px,24vw,380px);aspect-ratio:4/5;margin-bottom:26px;
+  filter:drop-shadow(0 40px 40px rgba(0,0,0,.6)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.marco__video{position:absolute;inset:14px;overflow:hidden;background:#000 url(img/salchipapa.jpg) center/cover}
+.marco__video video{width:100%;height:100%;object-fit:cover}
+.marco__adorno{position:absolute;inset:-22px -22px -10px;width:calc(100% + 44px);height:calc(100% + 32px);pointer-events:none;overflow:visible}
+.hero__lema{font-family:var(--gotica);font-weight:800;font-size:clamp(40px,4.6vw,68px);line-height:.95;color:var(--fuego);text-align:center;margin-bottom:22px}
+.hero__acciones{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.esquina{text-decoration:none;position:absolute;z-index:4;font-size:13px;font-weight:600;line-height:1.45;color:rgba(239,224,200,.78)}
+.esquina b{display:block;font-weight:800;font-size:17px;color:var(--hueso)}
+.esquina--ti{left:3vw;top:104px}
+.esquina--td{right:3vw;top:104px;text-align:right}
+.esquina--bi{left:3vw;bottom:min(6vh,56px)}
+.esquina--bd{right:3vw;bottom:min(6vh,56px);text-align:right}
+.esquina a{text-decoration:none}
+.esquina a:hover b{color:var(--fuego)}
+.esquina .precio{color:var(--fuego)}
+
+/* ---------- alfa ---------- */
+.alfa{background:var(--fuego);color:var(--carbon);display:grid;grid-template-columns:1.1fr 1fr;min-height:min(86vh,820px);overflow:hidden}
+.alfa__foto{position:relative;min-height:420px}
+.alfa__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.alfa__texto{padding:clamp(40px,7vw,110px) clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.alfa h2{font-family:var(--gotica);font-weight:800;font-size:clamp(64px,9vw,150px);line-height:.82;letter-spacing:-.01em}
+.alfa__precio{font-weight:800;font-size:clamp(44px,5vw,76px);line-height:1;margin:26px 0 22px;letter-spacing:-.02em}
+.alfa p{font-size:clamp(16px,1.3vw,19px);line-height:1.55;font-weight:500;max-width:30em}
+.alfa__lista{margin:22px 0 32px;font-weight:700;font-size:15px;line-height:1.6;max-width:32em}
+.alfa .btn{align-self:flex-start;background:var(--carbon);color:var(--hueso)}
+.alfa .btn:hover{background:#000}
+
+/* ---------- carta ---------- */
+.carta{background:var(--carbon);padding:clamp(80px,10vw,140px) 0 clamp(70px,8vw,120px)}
+.carta__cab{width:min(1240px,calc(100% - 48px));margin:0 auto 54px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.carta h2{font-family:var(--gotica);font-weight:800;font-size:clamp(72px,11vw,170px);line-height:.8;color:var(--hueso)}
+.carta__notas{font-size:14px;line-height:1.7;color:rgba(239,224,200,.7);text-align:right}
+.carta__notas b{color:var(--fuego)}
+.carta__cuerpo{width:min(1240px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:270px 1fr;gap:56px;align-items:start}
+.cats{position:sticky;top:100px;display:flex;flex-direction:column;border-top:1px solid rgba(239,224,200,.16)}
+.cats button{all:unset;cursor:pointer;font-family:var(--gotica);font-weight:600;font-size:30px;line-height:1;padding:14px 0 12px;
+  border-bottom:1px solid rgba(239,224,200,.16);color:rgba(239,224,200,.55);transition:color .15s,padding .15s}
+.cats button:hover{color:var(--hueso)}
+.cats button[aria-selected="true"]{color:var(--fuego);padding-left:10px}
+.cats button:focus-visible{outline:2px solid var(--fuego);outline-offset:3px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.panel--sinfoto{grid-template-columns:1fr}
+.panel__foto{position:sticky;top:100px;aspect-ratio:4/5;overflow:hidden;background:var(--estudio)}
+.panel__foto img{width:100%;height:100%;object-fit:cover}
+.panel h3{font-family:var(--gotica);font-weight:800;font-size:clamp(42px,4vw,60px);line-height:.9;color:var(--hueso);margin-bottom:8px}
+.panel__sub{font-size:14px;color:rgba(239,224,200,.6);margin-bottom:22px}
+.plato{padding:20px 0;border-bottom:1px solid rgba(239,224,200,.13)}
+.plato__fila{display:flex;align-items:baseline;gap:14px}
+.plato__nombre{font-weight:800;font-size:19px}
+.plato__linea{flex:1;border-bottom:1px solid rgba(239,224,200,.22);transform:translateY(-5px)}
+.plato__precio{font-weight:800;font-size:20px;color:var(--fuego);font-variant-numeric:tabular-nums}
+.plato__desc{font-size:14px;line-height:1.6;color:rgba(239,224,200,.66);margin-top:6px;max-width:38em}
+.panel--sinfoto .platos{columns:2;column-gap:56px}
+.panel--sinfoto .plato{break-inside:avoid}
+
+/* ---------- local ---------- */
+.local{background:var(--estudio);display:grid;grid-template-columns:1fr 1fr;min-height:min(100vh,940px)}
+.local__foto{position:relative;min-height:520px}
+.local__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.local__info{padding:clamp(50px,7vw,110px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:26px}
+.local h2{font-family:var(--gotica);font-weight:800;font-size:clamp(60px,7vw,110px);line-height:.85}
+.local__dir{font-size:clamp(22px,2vw,30px);font-weight:800;line-height:1.25}
+.local__dir span{display:block;font-size:15px;font-weight:500;color:rgba(239,224,200,.68);margin-top:8px}
+.mapa{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(239,224,200,.18)}
+.mapa iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.4) brightness(.9) contrast(1.05)}
+.local__acciones{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- pie ---------- */
+.pie{background:var(--carbon);padding:70px 24px 40px;text-align:center}
+.pie svg.marca{width:min(760px,90%);height:auto;margin:0 auto 18px}
+.pie__lema{font-family:var(--gotica);font-size:34px;color:var(--fuego);margin-bottom:28px}
+.pie__redes{display:flex;justify-content:center;gap:26px;font-weight:700;font-size:15px;margin-bottom:40px;flex-wrap:wrap}
+.pie__redes a{text-decoration:none;opacity:.8}
+.pie__redes a:hover{opacity:1;color:var(--fuego)}
+.pie small{font-size:12px;color:rgba(239,224,200,.45)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .nav__links a:not(.btn){display:none}
+  .alfa,.local{grid-template-columns:1fr}
+  .alfa__foto{min-height:62vw}
+  .carta__cuerpo{grid-template-columns:1fr;gap:28px}
+  .cats{position:sticky;top:76px;z-index:5;flex-direction:row;overflow-x:auto;gap:22px;border:0;
+    background:var(--carbon);padding:10px 0;margin:0 -24px;padding-left:24px;padding-right:24px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{font-size:24px;white-space:nowrap;border:0;padding:6px 0}
+  .cats button[aria-selected="true"]{padding-left:0;box-shadow:inset 0 -2px 0 var(--fuego)}
+  .carta__notas{text-align:left}
+}
+@media (max-width:760px){
+  .nav{padding:8px 8px 8px 16px}
+  .nav__logo svg{height:20px}
+  .hero__caverna{height:min(78vh,760px);right:-34vw;top:60px;bottom:auto}
+  .hero__marca{top:96px;left:3vw;right:3vw}
+  .hero{min-height:auto}
+  .hero__centro{min-height:auto;padding-top:calc(96px + 22vw);justify-content:flex-start;padding-bottom:104px}
+  .marco{width:min(62vw,300px);margin-bottom:22px}
+  .hero__lema{font-size:44px}
+  .hero__acciones .btn{padding:14px 20px}
+  .esquina--ti,.esquina--td{display:none}
+  .esquina--bi,.esquina--bd{bottom:20px;font-size:12px}
+  .esquina b{font-size:14px}
+  .panel{grid-template-columns:1fr;gap:24px}
+  .panel__foto{position:relative;top:0;aspect-ratio:16/11}
+  .panel--sinfoto .platos{columns:1}
+  .carta__cab{margin-bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
-<body class="cave-stone-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
-  <div class="min-h-screen flex flex-col">
+<body>
 
-    <!-- 1. HEADER FIJO -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
-        <!-- Logo KAVERNIKOLAS (Cavernícola con hueso, letras K y S naranjas y marco de greca) -->
-        <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" aria-label="KAVERNIKOLAS Inicio">
-          <img src="images/logo.jpg" alt="" width="48" height="48" class="w-12 h-12 rounded-full shrink-0">
-          <div class="flex flex-col">
-            <span class="font-display text-title-lg tracking-tight text-on-surface leading-none" data-design-text-token="title-lg">KAVERNIKOLAS</span>
-            <span class="font-label text-label-sm text-primary uppercase tracking-widest mt-1" data-design-text-token="label-sm">Maestros del fuego</span>
-          </div>
-        </a>
+<!-- Logo real: wordmark y cavernícola recortados del arte del cliente con filtros SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- tinta oscura sobre crema -> blanco con alfa (para máscaras) -->
+    <filter id="tinta" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.9 -0.9 -0.9 0 2.3"/>
+    </filter>
+    <!-- trazo carbón del logo sobre naranja -> blanco con alfa -->
+    <filter id="trazo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -3 0 0 0 2.2"/>
+    </filter>
+    <linearGradient id="luzMarca" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ead6"/>
+      <stop offset=".55" stop-color="#efe0c8"/>
+      <stop offset="1" stop-color="#ffb062"/>
+    </linearGradient>
+    <mask id="mWord" maskUnits="userSpaceOnUse" x="96" y="510" width="888" height="172">
+      <image href="img/wordmark-src.jpg" width="1080" height="1350" filter="url(#tinta)"/>
+    </mask>
+    <mask id="mCav" maskUnits="userSpaceOnUse" x="0" y="0" width="1066" height="1066">
+      <image href="img/logo-ig.jpg" width="1066" height="1066" filter="url(#trazo)"/>
+    </mask>
+  </defs>
+</svg>
 
-        <!-- Navegación Desktop -->
-        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegación principal">
-          <a href="#menu" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Menú</a>
-          <a href="#entradas" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Entradas</a>
-          <a href="#dinamicas" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Dinámicas</a>
-          <a href="#ubicacion" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Ubicación</a>
-        </nav>
+<header class="nav">
+  <a class="nav__logo" href="#inicio" aria-label="Kavernikolas, inicio">
+    <svg viewBox="96 510 888 172" role="img" aria-label="Kavernikolas"><rect x="96" y="510" width="888" height="172" fill="#efe0c8" mask="url(#mWord)"/></svg>
+  </a>
+  <nav class="nav__links">
+    <a href="#carta">Carta</a>
+    <a href="#alfa">El Alfa</a>
+    <a href="#local">Ubicación</a>
+    <a class="btn btn--fuego" href="https://wa.me/573223790982?text=Hola%20Kavernikolas%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  </nav>
+</header>
 
-        <!-- Acciones Header -->
-        <div class="flex items-center gap-gutter-sm">
-          <a href="https://wa.me/573223790982" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-gutter-lg py-3 rounded hover:bg-secondary active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span data-design-text-token="label-lg" class="text-label-lg uppercase">Pedir por WhatsApp</span>
-          </a>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero__piso"></div>
 
-          <!-- Botón menú móvil -->
-          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu-panel" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
-            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-          </button>
-        </div>
+  <svg class="hero__caverna" viewBox="150 170 760 896" aria-hidden="true">
+    <rect x="0" y="0" width="1066" height="1066" fill="#9c4a06" mask="url(#mCav)"/>
+  </svg>
+
+  <h1 class="hero__marca">
+    <svg viewBox="96 510 888 172" role="img" aria-label="Kavernikolas"><rect x="96" y="510" width="888" height="172" fill="url(#luzMarca)" mask="url(#mWord)"/></svg>
+  </h1>
+
+  <div class="hero__centro">
+    <div class="marco">
+      <div class="marco__video">
+        <video id="clip" muted playsinline autoplay preload="auto" poster="img/salchipapa.jpg" src="img/hero.mp4#t=2.4"></video>
       </div>
-
-      <!-- Panel Móvil -->
-      <div id="mobile-menu-panel" class="hidden md:hidden bg-surface-container-low border-t border-outline-variant px-gutter-md py-gutter-lg">
-        <nav class="flex flex-col gap-gutter-md" aria-label="Menú móvil">
-          <a href="#menu" class="font-label text-label-lg text-on-surface hover:text-primary py-1" data-design-text-token="label-lg">Menú</a>
-          <a href="#entradas" class="font-label text-label-lg text-on-surface hover:text-primary py-1" data-design-text-token="label-lg">Entradas</a>
-          <a href="#dinamicas" class="font-label text-label-lg text-on-surface hover:text-primary py-1" data-design-text-token="label-lg">Dinámicas</a>
-          <a href="#ubicacion" class="font-label text-label-lg text-on-surface hover:text-primary py-1" data-design-text-token="label-lg">Ubicación</a>
-          <a href="https://wa.me/573223790982" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-gutter-lg py-3 rounded mt-gutter-xs">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span data-design-text-token="label-lg" class="text-label-lg uppercase">Pedir por WhatsApp</span>
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="flex-1 pt-20">
-
-      <!-- 2. HERO DIVIDIDO -->
-      <section id="inicio" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
-          <!-- Izquierda: Titular, subtítulo y CTAs -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-            <span class="inline-flex items-center gap-gutter-sm self-start bg-surface-container border border-outline-variant px-3 py-1.5 rounded-sm font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
-              El sabor de la tribu en el sur de Bogotá
-            </span>
-
-            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
-              Maestros del fuego
-            </h1>
-
-            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
-              Comidas rápidas, platos a la carta y domicilios. Ingredientes irresistibles, mucho sabor y ese toque cavernícola que nos encanta.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#menu" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-gutter-xl py-3.5 rounded hover:bg-secondary active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
-                <span data-design-text-token="label-lg" class="text-label-lg uppercase">Ver menú</span>
-              </a>
-
-              <a href="https://maps.app.goo.gl/oSgrU4oZkrjBxPe98" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high text-on-surface border border-outline font-label px-gutter-xl py-3.5 rounded hover:border-primary hover:text-primary active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
-                <span data-design-text-token="label-lg" class="text-label-lg uppercase">Cómo llegar</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Derecha: Foto vertical alta de hamburguesa con marco tribal -->
-          <div class="lg:col-span-5">
-            <div class="p-gutter-sm bg-surface-container border-2 border-primary rounded-md">
-              <div class="aspect-[3/4] w-full overflow-hidden rounded-sm bg-surface-container-lowest">
-                <img src="images/p04.jpg" alt="Hamburguesa de Kavernikolas con queso fundido, carne desmechada y papa ripio" class="w-full h-full object-cover">
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="greca-divider max-w-7xl mx-auto opacity-80" aria-hidden="true"></div>
-
-      <!-- 3. FAVORITOS DE LA TRIBU (Sin precios) -->
-      <section id="menu" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10">
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Directo de la brasa</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
-              Favoritos de la tribu
-            </h2>
-          </div>
-          <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
-            Los cuatro pesos pesados de la caverna. Pídelos en mesa o a domicilio por nuestro WhatsApp.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
-          <!-- Tarjeta 1: Hamburguesa Furia Especial -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-lowest">
-              <img src="images/c2.jpg" alt="Hamburguesa Furia Especial de Kavernikolas" class="w-full h-full object-cover">
-            </div>
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <header>
-                <h3 class="font-title text-headline-sm text-on-surface" data-design-text-token="headline-sm">Hamburguesa Furia Especial</h3>
-              </header>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Un antojo de otro nivel que conquista tu lado más hambriento. Pídela en la cueva o a domicilio.
-              </p>
-            </div>
-          </article>
-
-          <!-- Tarjeta 2: Suprema Cavernaria -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-lowest">
-              <img src="images/p06.jpg" alt="Suprema Cavernaria de Kavernikolas en la plancha" class="w-full h-full object-cover object-[center_72%]">
-            </div>
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <header>
-                <h3 class="font-title text-headline-sm text-on-surface" data-design-text-token="headline-sm">Suprema Cavernaria</h3>
-              </header>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                La insignia de la caverna. Dijiste que solo ibas a probar un poquito y terminaste enamorándote del sabor.
-              </p>
-            </div>
-          </article>
-
-          <!-- Tarjeta 3: Perro Supremo de la Caverna -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-lowest">
-              <img src="images/c3.jpg" alt="Perro caliente cargado de Kavernikolas con huevos de codorniz y salsas" class="w-full h-full object-cover">
-            </div>
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <header>
-                <h3 class="font-title text-headline-sm text-on-surface" data-design-text-token="headline-sm">Perro Supremo de la Caverna</h3>
-              </header>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Cargado sin miedo y hecho para compartir con esa persona que te acompaña en cada antojo.
-              </p>
-            </div>
-          </article>
-
-          <!-- Tarjeta 4: Salchipapas Alfa de la Tribu -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col h-full transition-transform duration-card-hover ease-card-hover hover:-translate-y-1">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-lowest">
-              <img src="images/p03.jpg" alt="Salchipapa de Kavernikolas con salchicha, maíz y salsas" class="w-full h-full object-cover object-bottom">
-            </div>
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <header>
-                <h3 class="font-title text-headline-sm text-on-surface" data-design-text-token="headline-sm">Salchipapas Alfa de la Tribu</h3>
-              </header>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                La salchipapa de la tribu: para pedir en grupo y no dejar ni una papa en el plato.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 4. ENTRADAS Y JUGOS NATURALES -->
-      <section id="entradas" class="bg-surface-container-low border-y border-outline-variant">
-        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div class="lg:col-span-5">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md border border-outline-variant bg-surface-container-lowest">
-                <img src="images/p11.jpg" alt="Plato de Kavernikolas con salchichas a la plancha" class="w-full h-full object-cover object-[center_40%]">
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-sm">
-                <span class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Entradas y jugos naturales</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
-                  El antojo empieza desde la entrada.
-                </h2>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
-                <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-                  <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">tapas</span>
-                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Entradas de la caverna</h3>
-                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                    Para arrancar el antojo antes del plato fuerte, en mesa o a domicilio.
-                  </p>
-                </article>
-                <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-                  <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">local_drink</span>
-                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Jugos naturales</h3>
-                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                    Llenos de sabor, el compañero perfecto para tus entradas favoritas.
-                  </p>
-                </article>
-              </div>
-              <div>
-                <a href="https://www.instagram.com/kavernikolas.bogota/reel/DgDKLzoRE16/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
-                  <span class="uppercase">Conoce nuestras entradas</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. DINÁMICAS -->
-      <section id="dinamicas" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
-        <div class="bg-surface-container border-2 border-primary rounded-md p-gutter-xl md:p-12">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-              <span class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Concursos de la tribu</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
-                Gana antojos gratis en nuestro Instagram
-              </h2>
-              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
-                En nuestro Instagram hacemos dinámicas para convertir un comentario en un antojo gratis: comenta, etiqueta a tu parche o sube tu historia disfrutando el sabor de la tribu.
-              </p>
-              <div class="pt-gutter-xs">
-                <a href="https://instagram.com/kavernikolas.bogota" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-gutter-lg py-3 rounded hover:bg-secondary active:scale-95 transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
-                  <span data-design-text-token="label-lg" class="text-label-lg uppercase">Ir a Instagram</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Tarjeta marcador editable de dinámica -->
-            <div class="lg:col-span-5">
-              <a href="https://www.instagram.com/kavernikolas.bogota/reel/DgQU0OkSrd6/" target="_blank" rel="noopener noreferrer" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="block bg-surface-container-low border border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
-                <header class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Dinámica activa · hasta el 10 de diciembre</span>
-                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Gánate un Perro Supremo de la Caverna</h3>
-                </header>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  Comenta la publicación, etiqueta a esa persona con la que compartirías este antojo y asegúrate de que ambos sigan nuestra página.
-                </p>
-                <footer class="border-t border-outline-variant pt-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
-                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">@kavernikolas.bogota</span>
-                  <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Comenta · Etiqueta · Sigue</span>
-                </footer>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. NOSOTROS -->
-      <section id="nosotros" class="bg-surface-container-low border-y border-outline-variant">
-        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-              <span class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Nuestra tribu</span>
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
-                Puro sabor con toda la actitud
-              </h2>
-              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
-                Somos el equipo de KAVERNIKOLAS y nos tomamos muy en serio eso de servir puro sabor. Aquí no solo preparamos comida deliciosa: también tenemos toda la actitud. Cada hamburguesa, cada perro y cada plato a la carta sale con orgullo de tribu.
-              </p>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Te esperamos en nuestra cueva del sur de Bogotá, y si no puedes venir, llevamos el antojo hasta tu puerta.
-              </p>
-            </div>
-
-            <div class="lg:col-span-6">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md border border-outline-variant bg-surface-container-lowest">
-                <img src="images/p02.jpg" alt="Equipo de cocina de Kavernikolas" class="w-full h-full object-cover object-[center_35%]">
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. GALERÍA TIPO GRID DE INSTAGRAM -->
-      <section id="galeria" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-10">
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Desde el fuego</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
-              La tribu en Instagram
-            </h2>
-          </div>
-          <a href="https://instagram.com/kavernikolas.bogota" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">@kavernikolas.bogota</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg">
-          <a href="https://www.instagram.com/kavernikolas.bogota/p/DfA00QFn1bd/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p12.jpg" alt="Bandeja con hamburguesas, perros y salchipapas de Kavernikolas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/p/Df0Gnd0H72J/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p08.jpg" alt="Dinámica: gana una hamburguesa Furia Especial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/reel/DfIweNDSFIk/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p10.jpg" alt="Equipo de Kavernikolas en la barra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/p/DgIzb1OHy9P/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/c1.jpg" alt="Perro caliente cargado de Kavernikolas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/p/DUtiqsbkbTf/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p01.jpg" alt="Nuevo menú de Kavernikolas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/reel/DfX_McXyEbP/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p09.jpg" alt="Clientes disfrutando hamburguesas en Kavernikolas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/reel/Df7sEgYyBQc/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p07.jpg" alt="Clienta con una Suprema Cavernaria" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kavernikolas.bogota/p/DgIzb1OHy9P/" target="_blank" rel="noopener noreferrer" class="group block bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change">
-            <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src="images/p04.jpg" alt="Hamburguesa de Kavernikolas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover" loading="lazy">
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- 8. UBICACIÓN -->
-      <section id="ubicacion" class="bg-surface-container-low border-t border-outline-variant">
-        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
-            <!-- Tarjeta de información -->
-            <div class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-md">
-                <span class="font-label text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">Visita la cueva</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
-                  Encuéntranos en el sur
-                </h2>
-
-                <div class="flex items-start gap-gutter-sm pt-gutter-xs">
-                  <span class="material-symbols-outlined text-primary text-title-lg shrink-0 mt-0.5" aria-hidden="true">location_on</span>
-                  <div class="flex flex-col gap-gutter-xs">
-                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Calle 31B Sur # 26D-28, Bogotá</span>
-                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sur de Bogotá — Consumo en punto y domicilios</span>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">call</span>
-                  <a href="https://wa.me/573223790982" target="_blank" rel="noopener noreferrer" class="font-title text-title-md text-on-surface hover:text-primary tabular-nums transition-colors duration-state-change" data-design-text-token="title-md">
-                    322 379 0982
-                  </a>
-                </div>
-              </div>
-
-              <div class="pt-gutter-sm">
-                <a href="https://maps.app.goo.gl/oSgrU4oZkrjBxPe98" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-gutter-lg py-3 rounded hover:bg-secondary active:scale-95 transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions</span>
-                  <span data-design-text-token="label-lg" class="text-label-lg uppercase">Cómo llegar</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Tarjeta con mapa estilizado -->
-            <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-hidden relative min-h-[340px] flex items-center justify-center">
-              <iframe src="https://maps.google.com/maps?q=Calle%2031B%20Sur%20%2326D-28%2C%20Bogot%C3%A1&z=16&output=embed" title="Mapa de Kavernikolas, Calle 31B Sur # 26D-28, Bogotá" class="absolute inset-0 w-full h-full border-0" style="filter:invert(.9) hue-rotate(180deg) saturate(.6)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- 9. FOOTER -->
-    <footer class="bg-surface-container-lowest border-t border-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg pb-8 border-b border-outline-variant">
-          <!-- Logo en Footer -->
-          <div class="flex items-center gap-gutter-sm">
-            <img src="images/logo.jpg" alt="" width="44" height="44" class="w-11 h-11 rounded-full shrink-0">
-            <div class="flex flex-col">
-              <span class="font-display text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">KAVERNIKOLAS</span>
-              <span class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Maestros del fuego · Sur de Bogotá</span>
-            </div>
-          </div>
-
-          <!-- Redes sociales y WhatsApp -->
-          <div class="flex flex-wrap items-center gap-gutter-lg">
-            <a href="https://instagram.com/kavernikolas.bogota" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Instagram</a>
-            <a href="https://www.tiktok.com/@kavernikolas" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">TikTok</a>
-            <a href="https://www.facebook.com/share/1YM3QSDJRH/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Facebook</a>
-            <a href="https://wa.me/573223790982" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change tabular-nums" data-design-text-token="label-lg">WhatsApp · 322 379 0982</a>
-          </div>
-        </div>
-
-        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
-          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
-            © 2026 KAVERNIKOLAS. Todos los derechos reservados.
-          </p>
-          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
-            Calle 31B Sur # 26D-28, Bogotá
-          </p>
-        </div>
-      </div>
-    </footer>
-
+      <!-- marco art déco, tomado de la carta impresa del local -->
+      <svg class="marco__adorno" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#efe0c8" stroke-width=".55" vector-effect="non-scaling-stroke">
+          <path d="M4 10 H38 Q40 10 41 7 Q42 4 45 4 H55 Q58 4 59 7 Q60 10 62 10 H96 V121 H4 Z"/>
+          <path d="M6.5 12.5 H38.5 Q41 12.5 42.3 9 Q43.3 6.5 45.5 6.5 H54.5 Q56.7 6.5 57.7 9 Q59 12.5 61.5 12.5 H93.5 V118.5 H6.5 Z"/>
+          <path d="M4 22 H14 V10 M4 18 H10 V10 M4 26 H18 V10 M96 22 H86 V10 M96 18 H90 V10 M96 26 H82 V10"/>
+          <path d="M4 109 H14 V121 M4 113 H10 V121 M96 109 H86 V121 M96 113 H90 V121"/>
+        </g>
+        <path d="M50 -1.5 l1.1 2.3 2.5 .3 -1.8 1.7 .5 2.5 -2.3 -1.2 -2.3 1.2 .5 -2.5 -1.8 -1.7 2.5 -.3z" fill="#ff8400"/>
+      </svg>
+    </div>
+    <p class="hero__lema">Maestros del fuego</p>
+    <div class="hero__acciones">
+      <a class="btn btn--fuego" href="https://wa.me/573223790982?text=Hola%20Kavernikolas%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <a class="btn btn--linea" href="#carta">Ver la carta</a>
+    </div>
   </div>
 
-  <script>
-    (function () {
-      var btn = document.getElementById('mobile-menu-btn');
-      var panel = document.getElementById('mobile-menu-panel');
-      if (!btn || !panel) return;
-      btn.addEventListener('click', function () {
-        var isOpen = !panel.classList.contains('hidden');
-        panel.classList.toggle('hidden');
-        btn.setAttribute('aria-expanded', String(!isOpen));
-      });
-      var links = panel.querySelectorAll('a');
-      for (var i = 0; i < links.length; i++) {
-        links[i].addEventListener('click', function () {
-          panel.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
-        });
-      }
-    })();
-  </script>
+  <a class="esquina esquina--ti" href="https://maps.app.goo.gl/oSgrU4oZkrjBxPe98" target="_blank" rel="noopener"><b>Cl. 31B Sur #26D-28</b>Bogotá</a>
+  <a class="esquina esquina--td" href="https://wa.me/573223790982" target="_blank" rel="noopener"><b>322 379 0982</b>Pedidos y domicilios</a>
+  <div class="esquina esquina--bi"><b>Suprema Cavernaria</b><span class="precio">$20.000</span></div>
+  <div class="esquina esquina--bd"><b>El Alfa de la Tribu</b>1 kg de papa, <span class="precio">$60.000</span></div>
+</section>
 
+<section class="alfa" id="alfa">
+  <div class="alfa__foto"><img src="img/salchipapa.jpg" alt="Salchipapa de Kavernikolas con plátano maduro, huevos de codorniz, jamón y queso" loading="lazy"></div>
+  <div class="alfa__texto">
+    <h2>El Alfa de la Tribu</h2>
+    <div class="alfa__precio">$60.000</div>
+    <p>Una salchipapa que se respeta. Ven con tus amigos y compartan una que alcanza para toda la tribu.</p>
+    <p class="alfa__lista">Papa a la francesa 1000 gr, salchicha americana Zenú x2, tocineta, queso mozarella o rallado, carne y pollo desmechado, maíz tierno, plátano maduro, chorizo santarrosano, huevos de codorniz x8, lechuga y salsas de la casa.</p>
+    <a class="btn" href="https://wa.me/573223790982?text=Hola%20Kavernikolas%2C%20quiero%20pedir%20El%20Alfa%20de%20la%20Tribu" target="_blank" rel="noopener">Pedir El Alfa</a>
+  </div>
+</section>
 
-</body></html>
+<section class="carta" id="carta">
+  <div class="carta__cab">
+    <h2>La carta</h2>
+    <p class="carta__notas">Hamburguesas, perros, arepas, sanduches y burritos<br>en combo con papas 200 gr y gaseosa: <b>$7.000</b><br>Para llevar: <b>$1.000</b></p>
+  </div>
+  <div class="carta__cuerpo">
+    <div class="cats" role="tablist" aria-label="Categorías de la carta" id="cats"></div>
+    <div id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="local__foto"><img src="img/local.jpg" alt="Brindis en una mesa de Kavernikolas con salchipapa, burrito y papas" loading="lazy"></div>
+  <div class="local__info">
+    <h2>La caverna</h2>
+    <p class="local__dir">Cl. 31B Sur #26D-28, Bogotá<span>Tienda física y domicilios. Pide al 322 379 0982.</span></p>
+    <div class="mapa">
+      <iframe title="Mapa de Kavernikolas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Kavernikolas%2C%20Calle%2031B%20Sur%20%2326D-28%2C%20Bogot%C3%A1&z=16&output=embed"></iframe>
+    </div>
+    <div class="local__acciones">
+      <a class="btn btn--fuego" href="https://wa.me/573223790982?text=Hola%20Kavernikolas%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <a class="btn btn--linea" href="https://wa.link/hdqoma" target="_blank" rel="noopener">Reservar para un evento</a>
+      <a class="btn btn--linea" href="https://maps.app.goo.gl/oSgrU4oZkrjBxPe98" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <svg class="marca" viewBox="96 510 888 172" role="img" aria-label="Kavernikolas"><rect x="96" y="510" width="888" height="172" fill="#efe0c8" mask="url(#mWord)"/></svg>
+  <p class="pie__lema">Maestros del fuego</p>
+  <div class="pie__redes">
+    <a href="https://www.instagram.com/kavernikolas.bogota/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@kavernikolas" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.facebook.com/share/1YM3QSDJRH/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/573223790982" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <small>Kavernikolas, Bogotá. Sitio por JamDev.</small>
+</footer>
+
+<script>
+/* Reel real del local: solo el tramo sin textos (2.4 s a 16 s), en bucle */
+(function(){
+  const v=document.getElementById('clip'), A=2.4, B=16;
+  v.addEventListener('timeupdate',()=>{if(v.currentTime>=B||v.currentTime<A-.2)v.currentTime=A;});
+  v.addEventListener('ended',()=>{v.currentTime=A;v.play().catch(()=>{});});
+  v.play().catch(()=>{});
+})();
+
+/* Carta real (menú nuevo publicado en Instagram) */
+const CARTA=[
+ {id:'hamburguesas',nombre:'Hamburguesas',titulo:'Hamburguesas primitivas',foto:'burger.jpg',alt:'Hamburguesa Suprema Cavernaria',sub:'Carne artesanal de 1/4 de libra en pan bimbo.',platos:[
+  ['Suprema Cavernaria','20.000','Carne artesanal 1/4 de libra, queso mozarella, papas chip’s, salsas de la casa, tomate, lechuga, jamón, huevo frito, plátano maduro, tocineta y pollo desmechado.'],
+  ['Furia Especial','15.000','Carne artesanal 1/4 de libra, queso mozarella, papas chip’s, salsas de la casa, tomate, lechuga, jamón, huevo frito y plátano maduro.'],
+  ['Tribal Sencilla','10.000','Carne artesanal 1/4 de libra, queso mozarella, papas chip’s, salsas de la casa, tomate y lechuga.']]},
+ {id:'perros',nombre:'Perros',titulo:'Perros de la tribu',foto:'perro.jpg',alt:'Perro Supremo de la Caverna con papas',sub:'Salchicha americana Zenú en pan bimbo.',platos:[
+  ['Supremo de la Caverna','20.000','Queso mozarella o rallado, papa chip’s, salsas de la casa, jamón, tocineta, huevo de codorniz, carne y pollo desmechado, maíz tierno y plátano maduro en trocitos.'],
+  ['Furia Especial','15.000','Queso mozarella o rallado, papa chip’s, salsas de la casa, jamón, tocineta y huevo de codorniz.'],
+  ['Tribal Sencillo','10.000','Queso mozarella o rallado, papa chip’s y salsas de la casa.']]},
+ {id:'salchipapas',nombre:'Salchipapas',titulo:'Salchipapas legendarias',foto:'salchipapa.jpg',alt:'Salchipapa con plátano maduro y huevos de codorniz',sub:'Papa a la francesa, salchicha y salsas de la casa.',platos:[
+  ['El Alfa de la Tribu','60.000','Papa 1000 gr, salchicha americana Zenú x2, tocineta, queso, carne y pollo desmechado, maíz tierno, plátano maduro, chorizo santarrosano, huevos de codorniz x8 y lechuga.'],
+  ['Suprema Cavernaria','26.000','Papa 400 gr, salchicha americana, tocineta, queso, carne y pollo desmechado, maíz tierno, plátano maduro y huevos de codorniz x4.'],
+  ['Furia Especial','16.000','Papa 300 gr, salchicha long Zenú x2, tocineta, queso mozarella o rallado y huevos de codorniz x2.'],
+  ['Tribal Sencilla','8.000','Papa 200 gr, salchicha long Zenú y salsas de la casa.']]},
+ {id:'mazorcadas',nombre:'Mazorcadas',titulo:'Mazorcadas ancestrales',foto:'mazorcada.jpg',alt:'Mazorcada con papa francesa, salchicha y maíz',sub:'Maíz tierno 150 gr. En combo con huevos de codorniz x10 y gaseosa: $7.000.',platos:[
+  ['Suprema Cavernaria','30.000','Carne y pollo desmechado, salchicha americana, papa chip’s, queso, salsas de la casa, papa francesa 200 gr, chorizo santarrosano y plátano maduro.'],
+  ['Furia Especial','22.000','Carne y pollo desmechado, salchicha long Zenú x2, papa chip’s, queso mozarella o rallado, salsas de la casa y papa francesa 150 gr.'],
+  ['Tribal Sencilla','14.000','Carne y pollo desmechado, salchicha long Zenú, papa chip’s, queso mozarella o rallado y salsas de la casa.']]},
+ {id:'arepas',nombre:'Arepas',titulo:'Arepas medievales',foto:'arepa.jpg',alt:'Arepa Suprema Cavernaria rellena',sub:'Arepa de maíz blanco.',platos:[
+  ['Suprema Cavernaria','20.000','Carne y pollo desmechado, queso mozarella, jamón, tocineta, huevos de codorniz x6, chorizo santarrosano, plátano maduro y salsas de la casa.'],
+  ['Furia Especial','15.000','Carne y pollo desmechado, jamón, tocineta, queso mozarella, huevos de codorniz x4 y salsas de la casa.'],
+  ['Tribal Sencilla','10.000','Carne o pollo desmechado, queso mozarella, huevos de codorniz x2 y salsas de la casa.']]},
+ {id:'burritos',nombre:'Burritos',titulo:'Los verdaderos Burropithecus',foto:'burrito.jpg',alt:'Burrito Supremo de la Caverna',sub:'Tortilla bimbo con carne y pollo desmechado.',platos:[
+  ['Supremo de la Caverna','20.000','Queso mozarella, jamón, maíz tierno, tomate, lechuga, tocineta, plátano maduro y salsas de la casa.'],
+  ['Furia Especial','15.000','Queso mozarella, jamón, maíz tierno, tomate, lechuga y salsas de la casa.'],
+  ['Tribal Sencillo','10.000','Queso mozarella, tomate, lechuga y salsas de la casa.']]},
+ {id:'sanduches',nombre:'Sanduches',titulo:'Sanduches de la caverna',sub:'Pan centeno blanco con carne y pollo desmechado.',platos:[
+  ['Supremo de la Caverna','20.000','Queso mozarella, tomate, lechuga, jamón, maíz tierno, tocineta, plátano maduro y salsas de la casa.'],
+  ['Furia Especial','15.000','Queso mozarella, tomate, lechuga, jamón, maíz tierno y salsas de la casa.'],
+  ['Tribal Sencillo','10.000','Queso mozarella, tomate, lechuga y salsas de la casa.']]},
+ {id:'platos',nombre:'Platos',titulo:'Platos de la tribu',sub:'Con papa francesa 200 gr, tomate, lechuga y vinagreta.',platos:[
+  ['Costillas Salvajes','24.000','Costillas en salsa BBQ 400 gr.'],
+  ['Pechuga Tribal','20.000','Pechuga a la plancha de 1/4 de libra.'],
+  ['Carne del Fuego','20.000','Carne a la plancha de 1/4 de libra.'],
+  ['Alitas de la Caverna','20.000','Alitas en salsa BBQ, 6 unidades.']]},
+ {id:'entradas',nombre:'Entradas',titulo:'Entradas y bocados',foto:'picada.jpg',alt:'Picada Kaverníkola con chorizo, morcilla, plátano y papa criolla',sub:'El antojo empieza desde la entrada.',platos:[
+  ['Picada Kaverníkola','20.000','Morcilla, chorizo, plátano maduro, queso costeño y papa criolla, servida en tabla tribal para la tribu.'],
+  ['Chorizo Prehistórico','5.000','Chorizo santarrosano a la plancha con arepitas pequeñas y salsas de la casa.'],
+  ['Morcilla Tribal','5.000','Morcilla a la plancha con arepitas pequeñas y salsa de la casa.'],
+  ['Platanitos con Queso','5.000','Plátano maduro con queso rallado.'],
+  ['Miniempanadas Cavernarias','5.000','Mini empanadas crocantes con ají casero.'],
+  ['Empanadas Caverniarias','3.000','Empanada ranchera.'],
+  ['Pasteles de la Caverna','3.000','Pastel de yuca relleno.'],
+  ['Empanada la dorada de la tribu','2.500','Empanada de papa y carne.']]},
+ {id:'bebidas',nombre:'Bebidas',titulo:'Jugos ancestrales y bebidas',foto:'jugos.jpg',alt:'Jugos naturales de fresa, limonada y mango',sub:'Jugos naturales en agua $5.000 o en leche $7.000: maracuyá, mango, lulo, mora, fresa, limonada, piña-naranja, frutos rojos y frutos amarillos.',platos:[
+  ['Jugo natural en agua','5.000',''],
+  ['Jugo natural en leche','7.000',''],
+  ['Gaseosa mini','2.000',''],
+  ['Agua mineral','2.000',''],
+  ['Agua con gas','3.000',''],
+  ['Jugo HIT 500 ml','3.000',''],
+  ['Gaseosa en lata','4.000',''],
+  ['Gaseosa 400 ml','4.000',''],
+  ['Té Hatsu 250 ml','4.000',''],
+  ['Cola&Pola','4.000',''],
+  ['Gaseosa Postobón 1.5 L','6.000',''],
+  ['Jugo HIT 1 L','6.000',''],
+  ['Coca-Cola 1.5 L','8.000','']]}
+];
+
+(function(){
+  const cats=document.getElementById('cats'), panel=document.getElementById('panel');
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function pintar(c){
+    const platos=c.platos.map(([n,p,d])=>`<div class="plato"><div class="plato__fila"><span class="plato__nombre">${esc(n)}</span><span class="plato__linea"></span><span class="plato__precio">$${p}</span></div>${d?`<p class="plato__desc">${esc(d)}</p>`:''}</div>`).join('');
+    panel.innerHTML=`<div class="panel ${c.foto?'':'panel--sinfoto'}">${c.foto?`<div class="panel__foto"><img src="img/${c.foto}" alt="${esc(c.alt)}"></div>`:''}<div><h3>${esc(c.titulo)}</h3><p class="panel__sub">${esc(c.sub)}</p><div class="platos">${platos}</div></div></div>`;
+    [...cats.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.id===c.id));
+  }
+  CARTA.forEach(c=>{
+    const b=document.createElement('button');
+    b.type='button';b.role='tab';b.dataset.id=c.id;b.textContent=c.nombre;
+    b.addEventListener('click',()=>{pintar(c);if(innerWidth<=1000)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});
+    cats.appendChild(b);
+  });
+  CARTA.forEach(c=>c.foto&&(new Image().src='img/'+c.foto));
+  pintar(CARTA[0]);
+})();
+</script>
+</body>
+</html>
